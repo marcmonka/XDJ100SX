@@ -3,6 +3,12 @@ An Open Source Standalone DJ Deck
 
 This project is another experimental project that combines hardware, MIDI and open source software to convert an old Pioneer CDJ-100S to a standalone player using all modern features.
 
+> **This branch (`rp2040-mod`)** adds an RP2040 alternative to the Teensy LC
+> build that leaves the front panel intact: the CDJ-100S already scans its
+> buttons as a matrix, so nothing needs cutting or desoldering. Same MIDI
+> numbers, same device name, so the existing Mixxx mapping works unchanged.
+> See [`docs/rp2040-mod/`](docs/rp2040-mod/).
+
 
 ![XDJ100SX](images/XDJ100SX-1.jpg)
 
