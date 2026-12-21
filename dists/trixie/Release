@@ -1,0 +1,11 @@
+Origin: XDJ100SX
+Label: XDJ100SX
+Suite: trixie
+Codename: trixie
+Date: Mon, 21 Dec 2026 12:33:30 UTC
+Architectures: arm64
+Components: main
+Description: XDJ100SX deck: Mixxx build, skin, MIDI mapping and services
+SHA256:
+ 72bccec0049fa643ce7f374c1d88cab0723f6d022511dcfe608a526290d6557d             4128 main/binary-arm64/Packages
+ 99c9ca2ffcae76e89513a6242f94a6392d9f450c8cb598cf8a1436a837783a91             1594 main/binary-arm64/Packages.gz

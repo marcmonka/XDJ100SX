@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XDJ100SX apt repository</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 44rem; margin: 3rem auto; padding: 0 1rem; color: #222; }
+  pre { background: #f4f4f4; padding: .8rem 1rem; overflow-x: auto; border-radius: 4px; }
+  code { font-size: .95em; }
+</style>
+</head>
+<body>
+<h1>XDJ100SX apt repository</h1>
+<p>Mixxx, skin, MIDI mapping and services for the
+<a href="https://github.com/marcmonka/XDJ100SX">XDJ100SX</a> deck, for Raspberry Pi OS trixie (64-bit).</p>
+
+<h2>Install</h2>
+<p>On the deck, over SSH:</p>
+<pre><code>curl -fsSL https://marcmonka.github.io/XDJ100SX/setup.sh | sudo sh
+sudo apt install xdj100sx</code></pre>
+<p>The install asks which button ejects the USB stick, whether there is a power switch, and which
+network Pro DJ Link uses.</p>
+
+<h2>Update</h2>
+<pre><code>sudo apt update && sudo apt upgrade</code></pre>
+<p>Your answers are kept. Do not update in the middle of a set: Mixxx is closed and started again
+when it changes.</p>
+
+<h2>Change the answers, or go back</h2>
+<pre><code>sudo xdj100sx-setup
+sudo xdj100sx-setup --restore</code></pre>
+
+<p>Repository key fingerprint: <code>C47A00C7CF368CDF7B6C77A1140CF78D03796045</code></p>
+</body>
+</html>

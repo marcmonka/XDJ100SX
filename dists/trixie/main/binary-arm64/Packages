@@ -1,0 +1,56 @@
+Package: xdj100sx
+Version: 2026.12.21
+Architecture: all
+Maintainer: Marc Monka <77387009+marcmonka@users.noreply.github.com>
+Depends: xdj100sx-mixxx (>= 2026.12.17), python3, systemd, alsa-utils, util-linux, python3-mido, python3-rtmidi, xdotool, udisks2, x11-xserver-utils, python3-gpiozero, python3-lgpio, fonts-liberation, fontconfig
+Filename: pool/main/x/xdj100sx/xdj100sx_2026.12.21_all.deb
+Size: 148948
+MD5sum: 0fb1807d3034de6736451af85993b52a
+SHA1: f5062a41ea38c10ee5caa29de70cb6513dc86923
+SHA256: f8e1fe40d0610d8ea4e474996e38f983717f0571bc0d7728e33d30ba870270d9
+Section: sound
+Priority: optional
+Homepage: https://github.com/marcmonka/XDJ100SX
+Description: XDJ100SX deck: Mixxx, skin, MIDI mapping and services
+ Sets up a Pioneer CDJ-100S converted into an XDJ100SX: the XDJ100SX build of
+ Mixxx, its skin and MIDI mapping, the USB eject button, the power switch and
+ the network for Pro DJ Link. The first install asks about them; upgrades keep
+ the answers. To change them later: sudo xdj100sx-setup
+
+Package: xdj100sx
+Version: 2026.12.21.1
+Architecture: all
+Maintainer: Marc Monka <77387009+marcmonka@users.noreply.github.com>
+Depends: xdj100sx-mixxx (>= 2026.12.17), python3, systemd, alsa-utils, util-linux, python3-mido, python3-rtmidi, xdotool, udisks2, x11-xserver-utils, python3-gpiozero, python3-lgpio, fonts-liberation, fontconfig
+Filename: pool/main/x/xdj100sx/xdj100sx_2026.12.21.1_all.deb
+Size: 149072
+MD5sum: 341a32d57902a3818eede69b1c400ea2
+SHA1: eca448caaf23259d23076acb0cf921e8253ed86e
+SHA256: f949e6730c91952ab9ca1a92c9ac9e5b049963486b7411338415fe289a7fada4
+Section: sound
+Priority: optional
+Homepage: https://github.com/marcmonka/XDJ100SX
+Description: XDJ100SX deck: Mixxx, skin, MIDI mapping and services
+ Sets up a Pioneer CDJ-100S converted into an XDJ100SX: the XDJ100SX build of
+ Mixxx, its skin and MIDI mapping, the USB eject button, the power switch and
+ the network for Pro DJ Link. The first install asks about them; upgrades keep
+ the answers. To change them later: sudo xdj100sx-setup
+
+Package: xdj100sx-mixxx
+Version: 2026.12.17
+Architecture: arm64
+Maintainer: Marc Monka <77387009+marcmonka@users.noreply.github.com>
+Depends: libavcodec61 (>= 8:7.1.6), libavformat61 (>= 8:7.1.6), libavutil59 (>= 8:7.1.6), libc6 (>= 2.40), libchromaprint1 (>= 1.3.2), libebur128-1 (>= 1.0.1), libfftw3-double3 (>= 3.3.10), libflac14 (>= 1.5.0), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.12.0), libhidapi-hidraw0 (>= 0.10.0+dfsg), libid3tag0 (>= 0.15.1b), liblilv-0-0 (>= 0.16.0~dfsg0), libmad0 (>= 0.15.1b-3), libmodplug1 (>= 1:0.8.8.5), libmp3lame0 (>= 3.100), libogg0 (>= 1.0rc3), libopengl0, libopus0 (>= 1.1), libopusfile0 (>= 0.5), libportaudio2 (>= 19.6.0), libportmidi0, libprotobuf-lite32t64 (>= 3.21.12), libqt6core5compat6 (>= 6.6.0), libqt6core6t64 (>= 6.8.2), libqt6dbus6 (>= 6.1.2), libqt6gui6 (>= 6.8.2), libqt6keychain1 (>= 0.13.2), libqt6network6 (>= 6.4.0), libqt6opengl6 (>= 6.1.2), libqt6qml6 (>= 6.6.0), libqt6sql6 (>= 6.8.2), libqt6svg6 (>= 6.6.0), libqt6svgwidgets6 (>= 6.6.0), libqt6widgets6 (>= 6.8.2), libqt6xml6 (>= 6.6.0), librubberband2 (>= 3.3.0+dfsg), libshout-idjc3 (>= 2.4.6-r1), libsndfile1 (>= 1.0.20), libsoundtouch1 (>= 2.0.0), libsqlite3-0 (>= 3.14.0), libstdc++6 (>= 14), libswresample5 (>= 8:7.1.6), libtag2 (>= 2.0), libupower-glib3 (>= 0.99.0), libusb-1.0-0 (>= 2:1.0.16), libvorbis0a (>= 1.2.3), libvorbisenc2 (>= 1.1.2), libvorbisfile3 (>= 1.1.2), libwavpack1 (>= 4.40.0), libx11-6, zlib1g (>= 1:1.1.4), fonts-open-sans, libqt6sql6-sqlite, qt6-qpa-plugins, qt6-svg-plugins, wmctrl
+Filename: pool/main/x/xdj100sx-mixxx/xdj100sx-mixxx_2026.12.17_arm64.deb
+Size: 28642640
+MD5sum: 59ba8033c0d9193c0e487b0c9a983ef4
+SHA1: 5d28e371bfb372beff475d4c95ed1677f36734f2
+SHA256: df1b03e8518968380a901ce972c36b6f03b1b2091862d49860bea7257d1db13c
+Section: sound
+Priority: optional
+Homepage: https://github.com/marcmonka/XDJ100SX
+Description: Mixxx built for the XDJ100SX deck
+ The XDJ100SX build of Mixxx 2.6 for Raspberry Pi OS trixie (64-bit), with
+ Pro DJ Link and the deck's library screen. It is only the build: the xdj100sx
+ package puts it on the deck, in /usr/local.
+
