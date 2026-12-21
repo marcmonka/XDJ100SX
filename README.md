@@ -25,9 +25,54 @@ This project is another experimental project that combines hardware, MIDI and op
 - /datasheets/ -> Original CDJ, Teensy and Raspberry datasheets
 - /images/ -> Process and result pics
 - /mixxx/ -> Custom skin and MIDI mapping for this project
+- /installer/ -> The installer: Mixxx build, skin, MIDI mapping, USB eject, power switch and network
 - /print-assets/ -> STL file to 3D print + adhesive custom skin to print
 - /docs/ -> Documentation of this project
-- /SCRIPTS/ -> Installation scripts for new shutdown process, usb eject, and usb share over network
+
+
+## Install and update (December 2026)
+
+The XDJ100SX software now comes from an apt repository, like any other Linux package. On the deck, over SSH (see below how to connect):
+
+```
+curl -fsSL https://marcmonka.github.io/XDJ100SX/setup.sh | sudo sh
+sudo apt install xdj100sx
+```
+
+The first command adds the repository; the second installs everything and asks a few questions:
+
+- **USB eject**: which button ejects the USB stick (EJECT by default) and for how many seconds it is held.
+- **Power switch**: whether there is one, on which GPIO pin, and whether it is an on/off switch or a push button.
+- **Pro DJ Link**: which network it uses: Wi-Fi, Ethernet, or both (Ethernet while a cable is connected, otherwise Wi-Fi).
+
+It works on any XDJ100SX, whatever it had before: an old Mixxx, the eject, shutdown or USB share scripts, or none of them. It saves a backup first, and the deck needs a reboot at the end (`sudo reboot`).
+
+**Updates**, from then on:
+
+```
+sudo apt update && sudo apt upgrade
+```
+
+Your answers are kept. Do not update in the middle of a set: when Mixxx changes, it is closed and started again.
+
+**Other commands:**
+
+| | |
+|---|---|
+| Change the answers | `sudo xdj100sx-setup` |
+| Only see what is on the deck | `sudo xdj100sx-setup --check` |
+| Go back to how the deck was before | `sudo xdj100sx-setup --restore` and then `sudo apt remove xdj100sx xdj100sx-mixxx` |
+
+Needs 64-bit Raspberry Pi OS "trixie", as on the image below. For a deck without internet, each [release](https://github.com/marcmonka/XDJ100SX/releases) also has the installer as a file to copy to the deck: see [installer/README.md](installer/README.md).
+
+### What's new
+
+- **Library like the CDJ-3000**: USB, LINK, COMPUTER and HISTORY as touch buttons.
+- **Pro DJ Link**: the USB sticks of other XDJ100SX decks and of Pioneer CDJs/XDJs show up under LINK, over Wi-Fi or Ethernet. It replaces the old USB share.
+- **"USB Ejected"** on the screen once the stick can be pulled out.
+- Mixxx starts again by itself if it ever closes.
+
+All changes, version by version: [CHANGELOG.md](CHANGELOG.md).
 
 
 ## Raspberry Pi 3B+ Image file
@@ -36,21 +81,7 @@ Note it only works with the Raspberry Pi 3B+
 
 [Image File (update June 2026](https://drive.google.com/file/d/12VGHPIK-dUKwpeFkzCrLtSqvwtZfTJgV/view?usp=sharing).
 
-## UPDATES JUNE 2026:
-
-The following updates are already included in the new Image file. You may want to install each update manually instead. Find the scripts in the /SCRIPTS/ folder.
-
-### Linux packages & Kernel have been updated (June 2026)
-> If you apply the image on a later time, open the terminal and write apt get update && apt get upgrade -y to keep all packages up to date
-
-### USB network share:
-> You can now load music from the other's xdj100sx USB. You only need both devices to be connected to the same network. It work with both WiFi and Ethernet. In Mixxx you will see, under Rekordbox, "USB1" which is the one connected to the second device. The Pi3B+ WiFi is not so fast so you may expect a bit of lag when scrolling network usb drive, but it loads properly.
-
-### USB Eject: 
-> I've created a service that is monitoring the "BACK" button. If you hold this button for 3 seconds, the script will unmount/eject the USB so you can unplug it properly. Note that Mixxx still keeps in cache your playlists and tracklist, but you won't be able to load any track once ejected.
-
-### Power off & Mixxx settings:
-> I've changed how power off switch works. Instead of sending a system shutoff, it first closes Mixxx so Mixxx saves all preferences, column layout, etc. Once Mixxx is closed, it power offs the system. IMPORTANT: you must have GPIO Pins 5 and 6 connected to the switch otherwise you will find that Pi will shutdown automatically. The script detects if GPIO Pin 5 and 6 are not shorted, then it starts the shutdown process. If you don't have those pins connected, it won't work.
+After applying the image, install the latest version with the two commands above.
 
 ### User & Password:
 > The device has the same user and password for admin / ssh purposes: xdj100sx
@@ -83,11 +114,20 @@ The following updates are already included in the new Image file. You may want t
 > 
 > It will show you all Pi network devices, find the wlan0 or similar and you should see something similar to ip address XXX.XXX.X.XXX (for example 192.168.1.132)
 
+### Power switch wiring:
+> The power switch goes between a GPIO pin and GND. The default is GPIO 3 (header pin 5), next to GND on header pin 6: as an on/off switch, closed while the deck is on. GPIO 3 also turns the Pi back on.
+
+
+## The June 2026 version
+
+The scripts of June 2026 (USB share, USB eject, shutdown) are in the [v2026.06](https://github.com/marcmonka/XDJ100SX/tree/v2026.06) tag. The new install replaces them, so there is no need to remove them first.
+
 
 [![Discord](https://img.shields.io/badge/Discord-Join_the_community-5865F2?logo=discord&logoColor=white)](https://discord.gg/4D3xxvuDTy)
 
 ### 📜 License
 - All code in this repository is released under the [GNU GPL v3 License](https://www.gnu.org/licenses/gpl-3.0.html).
 - All documentation, 3D models, and visual materials are released under the [Creative Commons BY-SA 4.0 License](https://creativecommons.org/licenses/by-sa/4.0/).
+- The Mixxx build is Mixxx (GPL v2 or later) with the XDJ100SX changes; the source of each build is attached to its release.
 
 2026 Marc Monka
