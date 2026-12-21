@@ -26,6 +26,7 @@ This project is another experimental project that combines hardware, MIDI and op
 - /images/ -> Process and result pics
 - /mixxx/ -> Custom skin and MIDI mapping for this project
 - /installer/ -> The installer: Mixxx build, skin, MIDI mapping, USB eject, power switch and network
+- /screenshots/ -> Screens of the deck
 - /print-assets/ -> STL file to 3D print + adhesive custom skin to print
 - /docs/ -> Documentation of this project
 
@@ -73,6 +74,23 @@ Needs 64-bit Raspberry Pi OS "trixie", as on the image below. For a deck without
 - Mixxx starts again by itself if it ever closes.
 
 All changes, version by version: [CHANGELOG.md](CHANGELOG.md).
+
+### Screenshots
+
+The 800x480 touch screen of the deck:
+
+| | |
+|---|---|
+| ![Deck](screenshots/deck.png) | ![USB Ejected](screenshots/usb-ejected.png) |
+| **Deck**: waveform, overview, time, tempo, BPM and key | **USB Ejected**: the stick can be pulled out |
+| ![Library: USB](screenshots/library-usb.png) | ![Library: playlist](screenshots/library-playlist.png) |
+| **Library**: USB, LINK, COMPUTER and HISTORY, like the CDJ-3000 | **A playlist** from the rekordbox USB |
+| ![Hot cues](screenshots/hot-cue.png) | ![Beat loop](screenshots/beat-loop.png) |
+| **HOT CUE**: eight pads | **BEAT LOOP**: from 1/4 to 32 beats |
+| ![Key shift](screenshots/key-shift.png) | ![Beat jump](screenshots/beat-jump.png) |
+| **KEY SHIFT**: semitones up and down | **BEAT JUMP**: 4, 8, 16 and 32 beats |
+| ![Config](screenshots/config.png) | |
+| **Config**: beat grid, Ableton Link, Pro DJ Link and Mixxx preferences | |
 
 
 ## Raspberry Pi 3B+ Image file
