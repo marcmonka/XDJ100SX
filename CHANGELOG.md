@@ -1,5 +1,9 @@
 # Changes
 
+## 2026.12.21.1
+
+- USB eject: the button found no stick on Raspberry Pi OS trixie (lsblk lists partitions flat), so it never ejected. Fixed.
+
 ## 2026.12.21
 
 - Install and update from the apt repository (sudo apt install xdj100sx)

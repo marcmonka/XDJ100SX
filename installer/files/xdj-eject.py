@@ -43,9 +43,13 @@ def log(*what):
 
 
 def flatten(devices, disk=None):
-    """lsblk's tree as (whole disk, device) pairs."""
+    """lsblk's devices as (whole disk, device) pairs. lsblk gives a tree only
+    with the NAME column, and some versions never do: then a partition's disk
+    is the one its PKNAME names."""
+    devices = list(devices)
+    by_name = {d.get("name"): d for d in devices if d.get("name")}
     for device in devices:
-        top = disk or device
+        top = disk or by_name.get(device.get("pkname")) or device
         yield top, device
         yield from flatten(device.get("children") or [], top)
 
@@ -69,7 +73,7 @@ def find_sticks(lsblk):
 
 
 def connected_sticks():
-    ok, out = run("lsblk", "--json", "-o", "PATH,TRAN,MOUNTPOINTS")
+    ok, out = run("lsblk", "--json", "-o", "NAME,PKNAME,PATH,TRAN,MOUNTPOINTS")
     try:
         return find_sticks(json.loads(out)) if ok else {}
     except ValueError:

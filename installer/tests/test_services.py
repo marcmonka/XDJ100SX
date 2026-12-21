@@ -46,6 +46,19 @@ class Sticks(unittest.TestCase):
             self.find({"path": "/dev/sdb", "tran": "usb", "mountpoints": ["/run/media/dj/X"]}),
             {"/dev/sdb": ["/run/media/dj/X"]})
 
+    def test_lsblk_as_a_list(self):
+        # What lsblk 2.41 prints without the NAME column: no tree at all
+        self.assertEqual(
+            self.find({"name": "sda", "pkname": None, "path": "/dev/sda", "tran": "usb",
+                       "mountpoints": []},
+                      {"name": "sda1", "pkname": "sda", "path": "/dev/sda1", "tran": None,
+                       "mountpoints": ["/media/usb0"]},
+                      {"name": "mmcblk0", "pkname": None, "path": "/dev/mmcblk0",
+                       "tran": "mmc", "mountpoints": []},
+                      {"name": "mmcblk0p2", "pkname": "mmcblk0", "path": "/dev/mmcblk0p2",
+                       "tran": "mmc", "mountpoints": ["/"]}),
+            {"/dev/sda": ["/media/usb0"]})
+
     def test_unmounted_or_not_usb(self):
         self.assertEqual(self.find(disk("/dev/sda", "usb", None),
                                    disk("/dev/nvme0n1", "nvme", "/media/data")), {})
