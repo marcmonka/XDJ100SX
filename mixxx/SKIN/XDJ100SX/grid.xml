@@ -1,0 +1,163 @@
+<Template>
+  <!--Pàgina d'edició del beatgrid (s'obre des de Config > EDIT GRID).
+      Sense el deck: forma d'ona a tota l'alçada i els controls a sota.-->
+  <WidgetGroup>
+    <ObjectName>GridPage</ObjectName>
+    <Layout>vertical</Layout>
+    <Size>0me,0me</Size>
+    <Children>
+
+      <!--Forma d'ona amb les línies del beatgrid ben visibles (cian opac)-->
+      <WidgetGroup>
+        <ObjectName>Waveforms_Container</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>0me,0me</Size>
+        <Children>
+          <Template src="skin:waveform.xml">
+            <SetVariable name="channel">1</SetVariable>
+            <SetVariable name="beatcolor">#ff00d8ff</SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+
+      <WidgetGroup><Size>0me,8f</Size></WidgetGroup>
+
+      <!--Fila 1: moure el grid, posar un beat aquí, ajust fi del BPM, TAP i zoom-->
+      <WidgetGroup>
+        <ObjectName>GridEdit</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>100me,60f</Size>
+        <Children>
+          <WidgetGroup><Size>8f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>◀ GRID</Text></State>
+            <Connection><ConfigKey>[Channel1],beats_translate_earlier</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>GRID ▶</Text></State>
+            <Connection><ConfigKey>[Channel1],beats_translate_later</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>SET HERE</Text></State>
+            <Connection><ConfigKey>[Channel1],beats_translate_curpos</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>SLOWER</Text></State>
+            <Connection><ConfigKey>[Channel1],beats_adjust_slower</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>FASTER</Text></State>
+            <Connection><ConfigKey>[Channel1],beats_adjust_faster</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>TAP</Text></State>
+            <Connection><ConfigKey>[Channel1],bpm_tap</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>ZOOM −</Text></State>
+            <Connection><ConfigKey>[Channel1],waveform_zoom_up</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>ZOOM +</Text></State>
+            <Connection><ConfigKey>[Channel1],waveform_zoom_down</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>8f,56f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+
+      <WidgetGroup><Size>0me,6f</Size></WidgetGroup>
+
+      <!--Fila 2: BPM actual, BPM a mitges/doble, desfer, bloquejar i tornar a Config-->
+      <WidgetGroup>
+        <ObjectName>GridEdit</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>100me,60f</Size>
+        <Children>
+          <WidgetGroup><Size>8f,56f</Size></WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>GridBpmBox</ObjectName>
+            <Layout>vertical</Layout>
+            <Size>1me,56f</Size>
+            <Children>
+              <Label>
+                <ObjectName>GridBpmTitle</ObjectName>
+                <Size>1me,18f</Size>
+                <Text>BPM</Text>
+              </Label>
+              <Number>
+                <ObjectName>GridBpm</ObjectName>
+                <Size>1me,38f</Size>
+                <NumberOfDigits>2</NumberOfDigits>
+                <Connection><ConfigKey>[Channel1],bpm</ConfigKey></Connection>
+              </Number>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>BPM ÷2</Text></State>
+            <Connection><ConfigKey>[Channel1],beats_set_halve</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>BPM ×2</Text></State>
+            <Connection><ConfigKey>[Channel1],beats_set_double</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>BPM ×2/3</Text></State>
+            <Connection><ConfigKey>[Channel1],beats_set_twothirds</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>BPM ×3/2</Text></State>
+            <Connection><ConfigKey>[Channel1],beats_set_threehalves</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <NumberStates>1</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>UNDO</Text></State>
+            <Connection><ConfigKey>[Channel1],beats_undo_adjustment</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <ObjectName>GridLock</ObjectName>
+            <NumberStates>2</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>LOCK</Text></State>
+            <State><Number>1</Number><Text>LOCKED</Text></State>
+            <Connection><ConfigKey>[Channel1],bpmlock</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>6f,56f</Size></WidgetGroup>
+          <PushButton>
+            <ObjectName>GridDone</ObjectName>
+            <NumberStates>2</NumberStates><Size>1me,56f</Size>
+            <State><Number>0</Number><Text>DONE</Text></State>
+            <State><Number>1</Number><Text>DONE</Text></State>
+            <Connection><ConfigKey>[Tab],grid</ConfigKey></Connection>
+          </PushButton>
+          <WidgetGroup><Size>8f,56f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+
+      <WidgetGroup><Size>0me,8f</Size></WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

@@ -1,0 +1,110 @@
+<!--La vista general (minimal waveform) del deck. Dues mides: 100 px sense
+    Pro DJ Link, 71 px amb Pro DJ Link, perquè la franja del waveform del master
+    (overview.xml) càpiga sense encongir el waveform gran.-->
+<Template>
+                          <WidgetGroup>
+                            <ObjectName>DeckOverviewContainer</ObjectName>
+                            <Layout>vertical</Layout>
+                            <Size>0me,<Variable name="overview_h"/>f</Size>
+                            <Children>
+                            
+                              <!--El doble d'alt que la caixa: com a la skin original, només se'n
+                                  veu la meitat de dalt (retallada pel mig)-->
+                              <Overview>
+                                <ObjectName>DeckOverview</ObjectName>                                
+                                <Size>0me,<Variable name="overview_inner_h"/>f</Size>
+                                <Channel><Variable name="channel"/></Channel>
+                                <BgColor>#000</BgColor>
+                                <SignalColor>#222</SignalColor>
+                                <SignalLowColor>#0055E1</SignalLowColor>
+                                <SignalMidColor>#FFA600</SignalMidColor>
+                                <SignalHighColor>#FFFF88</SignalHighColor>
+                                <PlayedOverlayColor>#40ffffff</PlayedOverlayColor>
+                                <Mark>
+                                  <Control>cue_point</Control>
+                                  <Color>#eb870f</Color>
+                                </Mark>
+                          
+                          <Mark>
+                              <Control>hotcue_1_position</Control>
+                              <Text>A</Text>
+                              <Color>#f44040</Color>
+                              <TextColor>#f44040</TextColor>
+                              <Align>top</Align>
+                            </Mark>
+                            <Mark>
+                              <Control>hotcue_2_position</Control>
+                              <Text>B</Text>
+                              <Color>#0ddcf2</Color>
+                              <TextColor>#0ddcf2</TextColor>
+                              <Align>top</Align>
+                            </Mark>
+                            <Mark>
+
+                              <Control>hotcue_3_position</Control>
+                              <Text>C</Text>
+                              <Color>#a5df13</Color>
+                              <TextColor>#a5df13</TextColor>
+                              <Align>top</Align>
+                            </Mark>
+                            <Mark>
+                              <Control>hotcue_4_position</Control>
+                              <Text>D</Text>
+                              <Color>#9d4cfd</Color>
+                              <TextColor>#9d4cfd</TextColor>
+                              <Align>top</Align>
+                            </Mark>
+                            <Mark>
+                              <Control>hotcue_5_position</Control>
+                              <Text>E</Text>
+                              <Color>#3fec2b</Color>
+                              <TextColor>#3fec2b</TextColor>
+                              <Align>top</Align>
+                            </Mark>
+                            <Mark>
+                              <Control>hotcue_6_position</Control>
+                              <Text>F</Text>
+                              <Color>#e6681c</Color>
+                              <TextColor>#e6681c</TextColor>
+                              <Align>top</Align>
+                            </Mark>
+                            <Mark>
+                              <Control>hotcue_7_position</Control>
+                              <Text>G</Text>
+                              <Color>#2749c8</Color>
+                              <TextColor>#2749c8</TextColor>
+                              <Align>top</Align>
+                            </Mark>
+                            <Mark>
+                              <Control>hotcue_8_position</Control>
+                              <Text>H</Text>
+                              <Color>#c7b205</Color>
+                              <TextColor>#c7b205</TextColor>
+                              <Align>top</Align>
+                            </Mark>
+                                <Mark>
+                                  <Control>loop_start_position</Control>
+                                  <Color>#f09c40</Color>
+                                </Mark>
+                                <Mark>
+                                  <Control>loop_end_position</Control>
+                                  <Color>#f09c40</Color>
+                                </Mark>
+                                
+                                <MarkRange>
+                                  <StartControl>loop_start_position</StartControl>
+                                  <EndControl>loop_end_position</EndControl>
+                                  <EnabledControl>loop_enabled</EnabledControl>
+                                  <Color>#f09c40</Color>
+                                  <Opacity>0.5</Opacity>
+                                  <DisabledColor>#acacac</DisabledColor>
+                                  <DisabledOpacity>0.2</DisabledOpacity>
+                                </MarkRange>
+                                
+                                <Connection>
+                                  <ConfigKey>[Channel<Variable name="channel"/>],playposition</ConfigKey>
+                                </Connection>
+                              </Overview>
+                            </Children>
+                          </WidgetGroup>
+</Template>

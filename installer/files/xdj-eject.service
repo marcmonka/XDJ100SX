@@ -1,0 +1,11 @@
+[Unit]
+Description=XDJ100SX USB eject button
+After=sound.target
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/xdj-eject.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

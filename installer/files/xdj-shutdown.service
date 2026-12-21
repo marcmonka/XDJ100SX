@@ -1,0 +1,10 @@
+[Unit]
+Description=XDJ100SX power switch
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/xdj-shutdown.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

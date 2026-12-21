@@ -5,84 +5,109 @@
     <Children>
       <WidgetGroup>
         <ObjectName>LibraryWrapper</ObjectName>
-        <Layout>vertical</Layout>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,me</SizePolicy>
         <Size>0me,0me</Size>
         <Children>
+
+          <!--FONTS: sempre visibles. Cada una mostra només el que conté.-->
           <WidgetGroup>
-            <ObjectName>SidebarContainer</ObjectName>
-            <Layout>horizontal</Layout>
-            <Size>0me,40f</Size>
+            <ObjectName>SourceColumn</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>f,me</SizePolicy>
+            <Size>92f,0me</Size>
             <Children>
-            <PushButton>
-                <ObjectName>SidebarButton</ObjectName>
-                <Size>75f,40f</Size>
-                <NumberStates>2</NumberStates>
-                <State>
-                  <Number>0</Number>
-                  <Text>BROWSE</Text>
-                </State>
-                <State>
-                  <Number>1</Number>
-                  <Text>BROWSE</Text>
-                </State>
-                <Connection>
-                  <ConfigKey>[Sidebar],sidebar_visible</ConfigKey>
-                </Connection>
-              </PushButton>
-
-               <WidgetGroup><Size>20f,30f</Size></WidgetGroup>
-
-              <SearchBox>
-                <ObjectName>SearchBox</ObjectName>
-                <Size>0me,40f</Size>
-              </SearchBox>
-              
+                <Template src="skin:librarysource.xml">
+                  <SetVariable name="source_name">USB</SetVariable>
+                  <SetVariable name="source_control">source_usb</SetVariable>
+                </Template>
+                <Template src="skin:librarysource.xml">
+                  <SetVariable name="source_name">LINK</SetVariable>
+                  <SetVariable name="source_control">source_link</SetVariable>
+                </Template>
+                <Template src="skin:librarysource.xml">
+                  <SetVariable name="source_name">COMPUTER</SetVariable>
+                  <SetVariable name="source_control">source_computer</SetVariable>
+                </Template>
+                <Template src="skin:librarysource.xml">
+                  <SetVariable name="source_name">HISTORY</SetVariable>
+                  <SetVariable name="source_control">source_history</SetVariable>
+                </Template>
             </Children>
           </WidgetGroup>
+
           <WidgetGroup>
+            <Layout>vertical</Layout>
             <SizePolicy>me,me</SizePolicy>
-            <Layout>horizontal</Layout>
             <Size>0me,0me</Size>
             <Children>
-            <!--SIDEBAR LATERAL (PLAYLISTS)-->
-            <WidgetGroup>
-                <ObjectName>SidebarWrapper</ObjectName>
-                <Layout>horizontal</Layout>
-                <Children>
-                  <LibrarySidebar>
-                    <ObjectName>LibrarySidebar</ObjectName>
-                    <Size>200f,0me</Size>
-                  </LibrarySidebar>
-                </Children>
-                <Connection>
-                  <ConfigKey>[Sidebar],sidebar_visible</ConfigKey>
-                  <BindProperty>visible</BindProperty>
-                </Connection>
-              </WidgetGroup>
-              
-              <!--LLIBRERIA-->
               <WidgetGroup>
-                <ObjectName>LibraryWrapper</ObjectName>
+                <ObjectName>SidebarContainer</ObjectName>
                 <Layout>horizontal</Layout>
+                <Size>0me,44f</Size>
                 <Children>
-                  <Library>
-                    <ObjectName>Library</ObjectName>
-                    <Size>0me,0me</Size>
-                    <BgColor>#000</BgColor>
-                    <FgColor>#75001a</FgColor>
-                    <TrackTableBackgroundColorOpacity>0.4</TrackTableBackgroundColorOpacity>
-                  </Library>
+                  <!--Torna de les cançons a les llistes (i al revés)-->
+                  <PushButton>
+                    <ObjectName>SidebarButton</ObjectName>
+                    <Size>70f,44f</Size>
+                    <NumberStates>2</NumberStates>
+                    <State><Number>0</Number></State>
+                    <State><Number>1</Number></State>
+                    <Connection>
+                      <ConfigKey>[Sidebar],sidebar_visible</ConfigKey>
+                    </Connection>
+                  </PushButton>
+                  <WidgetGroup><Size>10f,44f</Size></WidgetGroup>
+                  <SearchBox>
+                    <ObjectName>SearchBox</ObjectName>
+                    <Size>0me,44f</Size>
+                  </SearchBox>
                 </Children>
-                <Connection>
-                  <ConfigKey>[Sidebar],sidebar_visible</ConfigKey>
-                  <Transform><Not/></Transform>
-                </Connection>
               </WidgetGroup>
-              
+
+              <WidgetGroup>
+                <SizePolicy>me,me</SizePolicy>
+                <Layout>horizontal</Layout>
+                <Size>0me,0me</Size>
+                <Children>
+                  <!--CARPETES I LLISTES de la font triada-->
+                  <WidgetGroup>
+                    <ObjectName>SidebarWrapper</ObjectName>
+                    <Layout>horizontal</Layout>
+                    <Children>
+                      <LibrarySidebar>
+                        <ObjectName>LibrarySidebar</ObjectName>
+                        <Size>320f,0me</Size>
+                      </LibrarySidebar>
+                    </Children>
+                    <Connection>
+                      <ConfigKey>[Sidebar],sidebar_visible</ConfigKey>
+                      <BindProperty>visible</BindProperty>
+                    </Connection>
+                  </WidgetGroup>
+
+                  <!--CANÇONS-->
+                  <WidgetGroup>
+                    <ObjectName>LibraryWrapper</ObjectName>
+                    <Layout>horizontal</Layout>
+                    <Children>
+                      <Library>
+                        <ObjectName>Library</ObjectName>
+                        <Size>0me,0me</Size>
+                        <BgColor>#000</BgColor>
+                        <FgColor>#75001a</FgColor>
+                        <TrackTableBackgroundColorOpacity>0.4</TrackTableBackgroundColorOpacity>
+                      </Library>
+                    </Children>
+                  </WidgetGroup>
+                </Children>
+              </WidgetGroup>
             </Children>
           </WidgetGroup>
+
         </Children>
       </WidgetGroup>
+
       <WidgetGroup>
         <ObjectName>Decks</ObjectName>
         <Layout>horizontal</Layout>
@@ -91,10 +116,8 @@
           <Template src="skin:deckminimal.xml">
             <SetVariable name="channel">1</SetVariable>
           </Template>
-          
         </Children>
       </WidgetGroup>
     </Children>
   </WidgetGroup>
-  
 </Template>

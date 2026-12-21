@@ -1,0 +1,10 @@
+[Unit]
+Description=XDJ100SX USB stick %I
+BindsTo=dev-%i.device
+After=dev-%i.device
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/xdj-usb-mount add %I
+ExecStop=/usr/local/sbin/xdj-usb-mount remove %I

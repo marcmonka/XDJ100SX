@@ -4,6 +4,38 @@
     <Layout>vertical</Layout>
     <Size>0me,0me</Size>
     <Children>
+      <!-- Pro DJ Link: el waveform del master, a dalt del nostre, com el
+           CDJ-3000: mateixa escala i mateix cursor que el nostre, amb les línies
+           de compàs. Només amb PRO DJ LINK ON; buit si el master som nosaltres
+           o no n'hi ha cap. -->
+      <WidgetGroup>
+        <ObjectName>MasterWaveformContainer</ObjectName>
+        <Layout>vertical</Layout>
+        <Size>0me,44f</Size>
+        <Children>
+          <!--Separació de la barra de dalt (14 px) i del waveform gran (4 px),
+              dins dels 44 px que el deck compacte deixa lliures: el waveform
+              gran no canvia-->
+          <WidgetGroup><Size>0me,14f</Size></WidgetGroup>
+          <ProLinkMasterWaveform>
+            <ObjectName>MasterWaveform</ObjectName>
+            <Size>0me,26f</Size>
+            <Group>[Channel1]</Group>
+            <BgColor>#000000</BgColor>
+            <SignalLowColor>#0551cc</SignalLowColor>
+            <SignalMidColor>#a45f26</SignalMidColor>
+            <SignalHighColor>#eee3c6</SignalHighColor>
+            <BeatColor>#90ffffff</BeatColor>
+            <BarColor>#f44040</BarColor>
+            <PlayPosColor>#ffffff</PlayPosColor>
+          </ProLinkMasterWaveform>
+          <WidgetGroup><Size>0me,4f</Size></WidgetGroup>
+        </Children>
+        <Connection>
+          <ConfigKey>[ProLink],enabled</ConfigKey>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </WidgetGroup>
       <WidgetGroup>
         <ObjectName>Waveforms_Container</ObjectName>
         <Layout>horizontal</Layout>

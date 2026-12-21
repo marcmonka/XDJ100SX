@@ -6,6 +6,8 @@
     <Children>
       <Template src="skin:waveform.xml">
         <SetVariable name="channel">1</SetVariable>
+        <!--Línies del beatgrid discretes (la pàgina GRID les fa ben visibles)-->
+        <SetVariable name="beatcolor">#3a3a3a3a</SetVariable>
       </Template>
     </Children>
   </WidgetGroup>

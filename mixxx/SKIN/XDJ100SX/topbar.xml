@@ -168,20 +168,49 @@
               </Children>
               </WidgetGroup>
 
-               <WidgetGroup><Size>15f,60f</Size></WidgetGroup>
+               <!--STEMS: amagada per defecte, es mostra des de Config-->
+              <WidgetGroup>
+                <Layout>horizontal</Layout>
+                <Size>100f,60f</Size>
+                <Connection>
+                  <ConfigKey>[Skin],show_stems_tab</ConfigKey>
+                  <BindProperty>visible</BindProperty>
+                </Connection>
+                <Children>
+                  <WidgetGroup><Size>15f,60f</Size></WidgetGroup>
+                  <WidgetGroup>
+                    <ObjectName>TabControls</ObjectName>
+                    <Layout>vertical</Layout>
+                    <Size>85f,60f</Size>
+                    <Children>
+                      <Template src="skin:tab.xml">
+                      <SetVariable name="tab_name">STEMS</SetVariable>
+                      <SetVariable name="config_key">stems</SetVariable>
+                      </Template>
+                    </Children>
+                  </WidgetGroup>
+                </Children>
+              </WidgetGroup>
 
+              <WidgetGroup><Size>15f,60f</Size></WidgetGroup>
 
-              <WidgetGroup> 
-                  <ObjectName>TabControls</ObjectName>
+              <!--CONFIG: icona d'engranatge, obre la pàgina de configuració-->
+              <WidgetGroup>
+                <ObjectName>TabControls</ObjectName>
                 <Layout>vertical</Layout>
-                  <Size>85f,60f</Size>
-               <Children>
-                  
-                  <Template src="skin:tab.xml">
-                  <SetVariable name="tab_name">STEMS</SetVariable>
-                  <SetVariable name="config_key">stems</SetVariable>
-                  </Template>
-              </Children>
+                <Size>50f,60f</Size>
+                <Children>
+                  <PushButton>
+                    <ObjectName>ConfigTabButton</ObjectName>
+                    <Size>me,me</Size>
+                    <NumberStates>2</NumberStates>
+                    <State><Number>0</Number></State>
+                    <State><Number>1</Number></State>
+                    <Connection>
+                      <ConfigKey>[Tab],config</ConfigKey>
+                    </Connection>
+                  </PushButton>
+                </Children>
               </WidgetGroup>
 
               

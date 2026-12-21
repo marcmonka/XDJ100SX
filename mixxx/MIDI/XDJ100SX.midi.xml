@@ -9,17 +9,17 @@
         </scriptfiles>
         <controls>
             
-                <control>
-                <description>PITCH MSB</description>
+           <control>
                 <group>[Channel1]</group>
                 <key>XDJ100SX.pitch</key>
+                <description>PITCH</description>
                 <status>0xB0</status>
                 <midino>0x00</midino>
                 <options>
-                    <script-binding/>
+                <script-binding/>
                 </options>
             </control>
-            <control>
+	   <control>
                 <group>[Channel1]</group>
                 <key>XDJ100SX.pitch</key>
                 <description>PITCH LSB</description>
@@ -29,8 +29,6 @@
                     <script-binding/>
                 </options>
             </control>
-
-
 
             <control>
                 <group>[Channel1]</group>

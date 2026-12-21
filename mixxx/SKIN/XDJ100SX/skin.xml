@@ -15,6 +15,12 @@
 			<attribute persist="true" config_key="[VinylControl],show_vinylcontrol">0</attribute>
 			<attribute persist="true" config_key="[PreviewDeck],show_previewdeck">0</attribute>
 			<attribute persist="true" config_key="[Library],show_coverart">0</attribute>
+			<!--Font oberta en arrencar; també fa que la barra lateral mostri
+			    una sola font (vegeu LibraryControl::activateSkinSource)-->
+			<attribute config_key="[Library],source_usb">1</attribute>
+			<attribute config_key="[Sidebar],sidebar_visible">1</attribute>
+			<!--Pestanya STEMS a la barra superior (es pot activar a Config)-->
+			<attribute persist="true" config_key="[Skin],show_stems_tab">0</attribute>
 		</attributes>
 	</manifest>
 
@@ -111,6 +117,20 @@
         </Children>
     	</SingletonDefinition>
 
+		<SingletonDefinition>
+        <ObjectName>Config_Singleton</ObjectName>
+        <Children>
+            <Template src="skin:config.xml"/>
+        </Children>
+    	</SingletonDefinition>
+
+		<SingletonDefinition>
+        <ObjectName>Grid_Singleton</ObjectName>
+        <Children>
+            <Template src="skin:grid.xml"/>
+        </Children>
+    	</SingletonDefinition>
+
 		
 
 		
@@ -156,6 +176,16 @@
 
 								<SingletonContainer trigger="[Tab],stems" on_hide_select="0">
         						<ObjectName>Stems_Singleton</ObjectName>
+        						</SingletonContainer>
+
+								<!--Pàgina 7: Config (icona d'engranatge)-->
+								<SingletonContainer trigger="[Tab],config" on_hide_select="0">
+        						<ObjectName>Config_Singleton</ObjectName>
+        						</SingletonContainer>
+
+								<!--Pàgina 8: Edició del grid; en tancar torna a Config (7)-->
+								<SingletonContainer trigger="[Tab],grid" on_hide_select="7">
+        						<ObjectName>Grid_Singleton</ObjectName>
         						</SingletonContainer>
 
 								

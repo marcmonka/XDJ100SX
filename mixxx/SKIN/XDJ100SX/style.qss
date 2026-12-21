@@ -407,7 +407,8 @@ WPushButton[value="1"] {
 #LibraryWrapper WLibrarySidebar {
   background-color: #181818;
   selection-background-color: #3478f2;
-  border-right: 4px solid gray;
+  border: none;
+  border-right: 2px solid #3a3a3a;
   color: #fff;
   font-weight: 400;
   selection-color: #fff;
@@ -441,21 +442,54 @@ WLabel {
 #SidebarContainer {
   background-color: #181818;
 }
-#SidebarButton{
+#SidebarButton {
   background-color: #262626;
-  color: #fff;
+  image: url(skin:icons/library_back.svg);
+  padding: 8px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+#SidebarButton[value="1"] {
+  background-color: #181818;
+}
+
+/* Columna de fonts (librarysource.xml) */
+#SourceColumn {
+  background-color: #000;
+}
+#SourceColumn WPushButton {
+  background-color: #3a3a3a;
+  color: #e5e6ea;
+  border: none;
+  border-bottom: 2px solid #000;
+  border-radius: 0;
   font-size: 14px;
   font-weight: 500;
-  margin: 0;
-  border:none;
-  border-bottom:2px solid #585858;
+  padding: 10px 8px 32px 8px;
 }
-#SidebarButton[value="1"]{
-  background-color: #547ecb;
-  border:none;
+#SourceColumn WPushButton[value="1"] {
+  background-color: #5a5a5f;
+  color: #6ee128;
 }
+#SourceColumn #SourceUSB { image: url(skin:icons/source_usb.svg); }
+#SourceColumn #SourceUSB[value="1"] { image: url(skin:icons/source_usb_on.svg); }
+#SourceColumn #SourceLINK { image: url(skin:icons/source_link.svg); }
+#SourceColumn #SourceLINK[value="1"] { image: url(skin:icons/source_link_on.svg); }
+#SourceColumn #SourceCOMPUTER { image: url(skin:icons/source_computer.svg); }
+#SourceColumn #SourceCOMPUTER[value="1"] { image: url(skin:icons/source_computer_on.svg); }
+#SourceColumn #SourceHISTORY { image: url(skin:icons/source_history.svg); }
+#SourceColumn #SourceHISTORY[value="1"] { image: url(skin:icons/source_history_on.svg); }
 
-
+/* Files altes, per al dit */
+#LibraryWrapper WLibrarySidebar::item {
+  height: 46px;
+  border-bottom: 1px solid #262626;
+}
+#LibraryWrapper WLibrarySidebar::item:selected {
+  background-color: #3478f2;
+  color: #fff;
+}
 
 /************************************************************************/
 /*     Waveforms                                                        */
@@ -663,4 +697,139 @@ font-size:25px;
   color:#000;
   border:none;
   background-color:#585858;
+}
+
+/************************************************************************/
+/*     Config (engranatge de la barra superior) i edició del grid       */
+/************************************************************************/
+
+/* More specific than "#RightButtons WPushButton" (padding: 50px), which
+   would leave no room for the icon in a 50 px wide button */
+#RightButtons #TabControls #ConfigTabButton {
+  image: url(skin:icons/config.svg);
+  padding: 12px;
+}
+
+#ConfigPage {
+  background-color: #000000;
+  padding: 10px 20px;
+}
+
+#ConfigRow {
+  border-bottom: 1px solid #262626;
+}
+
+#ConfigSection, #ConfigSubSection, #ConfigValueName {
+  color: #e5e6ea;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#ConfigSubSection {
+  color: #9a9a9a;
+  font-size: 15px;
+  padding-left: 15px;
+}
+
+#ConfigValueName {
+  color: #9a9a9a;
+  font-size: 15px;
+}
+
+#ConfigValue {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignVCenter | AlignHCenter';
+}
+
+#ConfigToggle, #ConfigAction, #ConfigSmall {
+  background-color: #262626;
+  border: 1px solid #585858;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#ConfigToggle[value="1"] {
+  border-color: #d73535;
+  color: #d73535;
+}
+
+#ConfigAction[value="1"], #ConfigSmall[value="1"],
+#GridEdit WPushButton[value="1"] {
+  background-color: #3478f2;
+  border-color: #ffffff;
+}
+
+#ConfigSmall {
+  font-size: 22px;
+}
+
+#GridEdit WPushButton {
+  background-color: #262626;
+  border: 1px solid #c0ccba;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#GridLock[value="1"] {
+  background-color: #262626;
+  border-color: #d73535;
+  color: #d73535;
+}
+
+#GridDone {
+  border-color: #3478f2;
+}
+
+#GridBpmBox {
+  border: 1px solid #e5e6ea;
+  border-radius: 2px;
+}
+
+#GridBpmTitle {
+  color: #9a9a9a;
+  font-size: 11px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignBottom | AlignHCenter';
+}
+
+#GridBpm {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignTop | AlignHCenter';
+}
+
+#ConfigMasterBadge {
+  color: #f87021;
+  border: 2px solid #f87021;
+  border-radius: 2px;
+  font-size: 15px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignVCenter | AlignHCenter';
+}
+
+/* Fila d'informació compacta (deckinfo.xml, amb Pro DJ Link): les mateixes
+   regles que la normal, amb la lletra una mica més petita perquè la franja
+   del waveform del master hi càpiga amb marge. */
+#DeckTrackTimeCompact {
+  qproperty-alignment: 'AlignCenter';
+  /* 44, no 50: dins d'un SizeAwareStack, que l'amaga si no hi cap */
+  font-size: 44px;
+  font-weight: 300;
+}
+#DeckTrackTimeCompact[highlight="1"] {
+  color: transparent;
+}
+#PitchCurrentCompact {
+  font-size: 34px;
+  font-weight: 200;
+}
+#DeckBPMCompact {
+  padding-left: 2px;
+  font-size: 42px;
+  font-weight: 300;
 }

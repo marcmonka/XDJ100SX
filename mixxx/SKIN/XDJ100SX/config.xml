@@ -1,32 +1,265 @@
 <Template>
+  <!--Pàgina de configuració (icona d'engranatge de la barra superior)-->
   <WidgetGroup>
-    <SizePolicy>me,me</SizePolicy>
+    <ObjectName>ConfigPage</ObjectName>
     <Layout>vertical</Layout>
+    <Size>0me,0me</Size>
     <Children>
-      
-        <PushButton>
-  <ObjectName>ToggleDayNight</ObjectName>
-  <Size>100f,40f</Size>
-  <Text>Day/Night</Text>
-  <Connection>
-    <ConfigKey>[Skin],daynight_toggle</ConfigKey>
-  </Connection>
-</PushButton>
 
-
-
+      <!--PANTALLA: mostrar/amagar la pestanya STEMS-->
       <WidgetGroup>
-        <ObjectName>Decks</ObjectName>
+        <ObjectName>ConfigRow</ObjectName>
         <Layout>horizontal</Layout>
-        <Size>0me,65max</Size>
+        <Size>me,62f</Size>
         <Children>
-          <Template src="skin:deckminimal.xml">
-            <SetVariable name="channel">1</SetVariable>
-          </Template>
-          
+          <WidgetGroup><Size>20f,50f</Size></WidgetGroup>
+          <Label>
+            <ObjectName>ConfigSection</ObjectName>
+            <Size>170f,50f</Size>
+            <Text>DISPLAY</Text>
+          </Label>
+          <PushButton>
+            <ObjectName>ConfigToggle</ObjectName>
+            <NumberStates>2</NumberStates>
+            <Size>220f,50f</Size>
+            <State><Number>0</Number><Text>STEMS TAB: OFF</Text></State>
+            <State><Number>1</Number><Text>STEMS TAB: ON</Text></State>
+            <Connection>
+              <ConfigKey>[Skin],show_stems_tab</ConfigKey>
+            </Connection>
+          </PushButton>
+          <WidgetGroup><Size>1me,50f</Size></WidgetGroup>
         </Children>
       </WidgetGroup>
+
+      <!--BEAT GRID: obre la pàgina d'edició del grid-->
+      <WidgetGroup>
+        <ObjectName>ConfigRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>me,62f</Size>
+        <Children>
+          <WidgetGroup><Size>20f,50f</Size></WidgetGroup>
+          <Label>
+            <ObjectName>ConfigSection</ObjectName>
+            <Size>170f,50f</Size>
+            <Text>BEAT GRID</Text>
+          </Label>
+          <PushButton>
+            <ObjectName>ConfigAction</ObjectName>
+            <NumberStates>2</NumberStates>
+            <Size>220f,50f</Size>
+            <State><Number>0</Number><Text>EDIT GRID  ▸</Text></State>
+            <State><Number>1</Number><Text>EDIT GRID  ▸</Text></State>
+            <Connection>
+              <ConfigKey>[Tab],grid</ConfigKey>
+            </Connection>
+          </PushButton>
+          <WidgetGroup><Size>1me,50f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+
+      <!--ABLETON LINK: activar, peers i latència-->
+      <WidgetGroup>
+        <ObjectName>ConfigRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>me,62f</Size>
+        <Children>
+          <WidgetGroup><Size>20f,50f</Size></WidgetGroup>
+          <Label>
+            <ObjectName>ConfigSection</ObjectName>
+            <Size>170f,50f</Size>
+            <Text>ABLETON LINK</Text>
+          </Label>
+          <PushButton>
+            <ObjectName>ConfigToggle</ObjectName>
+            <NumberStates>2</NumberStates>
+            <Size>100f,50f</Size>
+            <State><Number>0</Number><Text>LINK</Text></State>
+            <State><Number>1</Number><Text>LINK</Text></State>
+            <Connection>
+              <ConfigKey>[AbletonLink],sync_enabled</ConfigKey>
+            </Connection>
+          </PushButton>
+          <WidgetGroup><Size>20f,50f</Size></WidgetGroup>
+          <Label>
+            <ObjectName>ConfigValueName</ObjectName>
+            <Size>70f,50f</Size>
+            <Text>PEERS</Text>
+          </Label>
+          <Number>
+            <ObjectName>ConfigValue</ObjectName>
+            <Size>50f,50f</Size>
+            <NumberOfDigits>0</NumberOfDigits>
+            <Connection>
+              <ConfigKey>[AbletonLink],num_peers</ConfigKey>
+            </Connection>
+          </Number>
+          <WidgetGroup><Size>1me,50f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+
+      <WidgetGroup>
+        <ObjectName>ConfigRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>me,62f</Size>
+        <Children>
+          <WidgetGroup><Size>20f,50f</Size></WidgetGroup>
+          <Label>
+            <ObjectName>ConfigSubSection</ObjectName>
+            <Size>170f,50f</Size>
+            <Text>LATENCY (ms)</Text>
+          </Label>
+          <PushButton>
+            <ObjectName>ConfigSmall</ObjectName>
+            <NumberStates>1</NumberStates>
+            <Size>50f,50f</Size>
+            <State><Number>0</Number><Text>−</Text></State>
+            <Connection>
+              <ConfigKey>[Master],externalSyncLatencyCompensation_down_small</ConfigKey>
+            </Connection>
+          </PushButton>
+          <WidgetGroup><Size>10f,50f</Size></WidgetGroup>
+          <SliderComposed>
+            <ObjectName>ConfigSlider</ObjectName>
+            <Size>300f,50f</Size>
+            <Slider scalemode="STRETCH">skin:icons/slider_track.svg</Slider>
+            <Handle scalemode="STRETCH_ASPECT">skin:icons/slider_handle.svg</Handle>
+            <Horizontal>true</Horizontal>
+            <Connection>
+              <ConfigKey>[Master],externalSyncLatencyCompensation</ConfigKey>
+            </Connection>
+          </SliderComposed>
+          <WidgetGroup><Size>10f,50f</Size></WidgetGroup>
+          <PushButton>
+            <ObjectName>ConfigSmall</ObjectName>
+            <NumberStates>1</NumberStates>
+            <Size>50f,50f</Size>
+            <State><Number>0</Number><Text>+</Text></State>
+            <Connection>
+              <ConfigKey>[Master],externalSyncLatencyCompensation_up_small</ConfigKey>
+            </Connection>
+          </PushButton>
+          <WidgetGroup><Size>10f,50f</Size></WidgetGroup>
+          <Number>
+            <ObjectName>ConfigValue</ObjectName>
+            <Size>70f,50f</Size>
+            <NumberOfDigits>0</NumberOfDigits>
+            <Connection>
+              <ConfigKey>[Master],externalSyncLatencyCompensation</ConfigKey>
+            </Connection>
+          </Number>
+          <PushButton>
+            <ObjectName>ConfigSmall</ObjectName>
+            <NumberStates>1</NumberStates>
+            <Size>90f,50f</Size>
+            <State><Number>0</Number><Text>RESET</Text></State>
+            <Connection>
+              <ConfigKey>[Master],externalSyncLatencyCompensation_set_zero</ConfigKey>
+            </Connection>
+          </PushButton>
+          <WidgetGroup><Size>1me,50f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+
+      <!--PRO DJ LINK: activar (WiFi wlan0), SYNC amb el master de la xarxa i TAKE MASTER-->
+      <WidgetGroup>
+        <ObjectName>ConfigRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>me,62f</Size>
+        <Children>
+          <WidgetGroup><Size>20f,50f</Size></WidgetGroup>
+          <Label>
+            <ObjectName>ConfigSection</ObjectName>
+            <Size>170f,50f</Size>
+            <Text>PRO DJ LINK</Text>
+          </Label>
+          <PushButton>
+            <ObjectName>ConfigToggle</ObjectName>
+            <NumberStates>2</NumberStates>
+            <Size>100f,50f</Size>
+            <State><Number>0</Number><Text>OFF</Text></State>
+            <State><Number>1</Number><Text>ON</Text></State>
+            <Connection>
+              <ConfigKey>[ProLink],enabled</ConfigKey>
+            </Connection>
+          </PushButton>
+          <WidgetGroup><Size>10f,50f</Size></WidgetGroup>
+          <PushButton>
+            <ObjectName>ConfigToggle</ObjectName>
+            <NumberStates>2</NumberStates>
+            <Size>100f,50f</Size>
+            <State><Number>0</Number><Text>SYNC</Text></State>
+            <State><Number>1</Number><Text>SYNC</Text></State>
+            <Connection>
+              <ConfigKey>[ProLink],sync_enabled</ConfigKey>
+            </Connection>
+          </PushButton>
+          <WidgetGroup><Size>10f,50f</Size></WidgetGroup>
+          <PushButton>
+            <ObjectName>ConfigAction</ObjectName>
+            <NumberStates>1</NumberStates>
+            <Size>150f,50f</Size>
+            <State><Number>0</Number><Text>TAKE MASTER</Text></State>
+            <Connection>
+              <ConfigKey>[ProLink],take_master</ConfigKey>
+            </Connection>
+          </PushButton>
+          <WidgetGroup><Size>10f,50f</Size></WidgetGroup>
+          <Label>
+            <ObjectName>ConfigMasterBadge</ObjectName>
+            <Size>90f,50f</Size>
+            <Text>MASTER</Text>
+            <Connection>
+              <ConfigKey>[ProLink],is_master</ConfigKey>
+              <BindProperty>visible</BindProperty>
+            </Connection>
+          </Label>
+          <WidgetGroup><Size>1me,50f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+
+      <!--MIXXX: obre les preferències de Mixxx-->
+      <WidgetGroup>
+        <ObjectName>ConfigRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>me,62f</Size>
+        <Children>
+          <WidgetGroup><Size>20f,50f</Size></WidgetGroup>
+          <Label>
+            <ObjectName>ConfigSection</ObjectName>
+            <Size>170f,50f</Size>
+            <Text>MIXXX</Text>
+          </Label>
+          <PushButton>
+            <ObjectName>ConfigAction</ObjectName>
+            <NumberStates>1</NumberStates>
+            <Size>220f,50f</Size>
+            <State><Number>0</Number><Text>PREFERENCES</Text></State>
+            <Connection>
+              <ConfigKey>[Skin],show_preferences</ConfigKey>
+            </Connection>
+          </PushButton>
+          <WidgetGroup><Size>20f,50f</Size></WidgetGroup>
+          <!--Talls d'àudio: quants cops la Pi no ha arribat a temps d'omplir
+              el buffer de la targeta de so (des que s'ha obert Mixxx)-->
+          <Label>
+            <ObjectName>ConfigValueName</ObjectName>
+            <Size>110f,50f</Size>
+            <Text>DROPOUTS</Text>
+          </Label>
+          <Number>
+            <ObjectName>ConfigValue</ObjectName>
+            <Size>70f,50f</Size>
+            <NumberOfDigits>0</NumberOfDigits>
+            <Connection>
+              <ConfigKey>[App],audio_latency_overload_count</ConfigKey>
+            </Connection>
+          </Number>
+          <WidgetGroup><Size>1me,50f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+
+      <WidgetGroup><Size>me,1me</Size></WidgetGroup>
     </Children>
   </WidgetGroup>
-  
 </Template>

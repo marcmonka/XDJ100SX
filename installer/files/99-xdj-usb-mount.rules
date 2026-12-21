@@ -1,0 +1,2 @@
+# XDJ100SX: mount USB sticks under /media/usbN (see xdj-usb-mount@.service)
+ACTION=="add", SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ENV{ID_FS_USAGE}=="filesystem", TAG+="systemd", ENV{SYSTEMD_WANTS}+="xdj-usb-mount@%k.service"

@@ -1,0 +1,52 @@
+#!/bin/bash
+# Mounts USB sticks on the first free /media/usb0 ... /media/usb7, where Mixxx
+# looks for them, and cleans up when they are pulled out.
+# Run by xdj-usb-mount@.service:  xdj-usb-mount add|remove sda1
+set -u
+DEV=/dev/$2
+log() { logger -t xdj-usb-mount "$*"; echo "$*"; }
+
+case "$1" in
+add)
+    # Never a partition of the disk the system runs from
+    disk=$(lsblk -no PKNAME "$DEV" | head -n1)
+    if lsblk -nro MOUNTPOINT "/dev/${disk:-$2}" | grep -qE '^(/|/boot.*|/usr|/var|/home)$'; then
+        log "$DEV is on the system disk, left alone"
+        exit 0
+    fi
+    if findmnt -n "$DEV" >/dev/null; then
+        log "$DEV is already mounted"
+        exit 0
+    fi
+    # shellcheck source=/dev/null
+    . /etc/xdj100sx.conf
+    ids="uid=$(id -u "$XDJ_USER"),gid=$(id -g "$XDJ_USER"),umask=022"
+    type=$(blkid -o value -s TYPE "$DEV")
+    options=noatime,nodev,nosuid,noexec
+    case "$type" in
+        vfat) options+=",$ids,flush,utf8" ;;
+        exfat|ntfs) options+=",$ids" ;;
+    esac
+    [ "$type" = ntfs ] && type=ntfs3
+    for n in 0 1 2 3 4 5 6 7; do
+        point=/media/usb$n
+        mountpoint -q "$point" && continue
+        mkdir -p "$point"
+        if mount -t "${type:-auto}" -o "$options" "$DEV" "$point"; then
+            log "$DEV ($type) mounted on $point"
+            exit 0
+        fi
+        log "$DEV ($type) could not be mounted"
+        exit 1
+    done
+    log "no free mount point for $DEV"
+    exit 1
+    ;;
+remove)
+    # Already pulled out: nothing can be written any more
+    findmnt -nro TARGET "$DEV" | while read -r point; do
+        umount -l "$point" && log "$DEV is gone from $point"
+    done
+    ;;
+esac
+exit 0

@@ -1,0 +1,278 @@
+<!--La fila d'informació del deck (Q/LINK, TIME, TEMPO, BPM). Dues versions a
+    deck.xml: la normal, i una de compacta amb Pro DJ Link (lletres i botons una
+    mica més petits) perquè la franja del waveform del master càpiga amb marge
+    sense encongir el waveform gran. Variables: info_h, btn_h, gap_h, sep_h, i c
+    (sufix dels ObjectName: "" o "Compact", estils a style.qss).-->
+<Template>
+                  <WidgetGroup>
+                    <ObjectName>DeckInfo</ObjectName>
+                    <!--Primera fila de 5 columnes (quantize + button mode + temps + pitch + bpm)-->
+                    <Layout>horizontal</Layout>
+                    <Children>
+                          <!--Primera columna (QUANTIZE + LINK)-->
+                          <WidgetGroup>
+                                  <Layout>vertical</Layout>
+                                  <Size>65max,<Variable name="info_h"/>max</Size>
+                                  <Children>
+
+                                    <PushButton>
+                                      <NumberStates>2</NumberStates>
+                                      <Size>65me,<Variable name="btn_h"/>f</Size>
+                                      <State>
+                                        <Number>0</Number> <!--inactiu-->
+                                        <Text>Q</Text>
+                                      </State>
+                                      <State>
+                                        <Number>1</Number> <!--actiu-->
+                                        <Text>Q</Text>
+                                      </State>
+                                      <Connection>
+                                        <ConfigKey>[Channel1],quantize</ConfigKey>
+                                      </Connection>
+                                    </PushButton>
+
+                                    <WidgetGroup><Size>65me,<Variable name="gap_h"/>f</Size></WidgetGroup>
+
+                                    <!--Ableton Link: activa/desactiva la sessió Link-->
+                                    <PushButton>
+                                      <NumberStates>2</NumberStates>
+                                      <Size>65me,<Variable name="btn_h"/>f</Size>
+                                      <State>
+                                        <Number>0</Number> <!--inactiu-->
+                                        <Text>LINK</Text>
+                                      </State>
+                                      <State>
+                                        <Number>1</Number> <!--actiu-->
+                                        <Text>LINK</Text>
+                                      </State>
+                                      <Connection>
+                                        <ConfigKey>[AbletonLink],sync_enabled</ConfigKey>
+                                      </Connection>
+                                    </PushButton>
+                                  </Children>
+                            </WidgetGroup>
+                  
+                          <!--Separador-->
+                           <WidgetGroup><Size>30f,<Variable name="sep_h"/>f</Size></WidgetGroup>
+
+
+                          <!-- Segona columna (BUTTON MODE)-->
+
+                            <WidgetStack>
+                                <ObjectName>ModeIndicator</ObjectName>
+                                <Layout>vertical</Layout>
+                                <Size>65f,40f</Size>
+
+                             <Children>
+                                  <Label>
+                                  <ObjectName>Mode1</ObjectName>
+                                  <Size>65f,40f</Size>
+                                  <Text>HOT CUE 1</Text>
+                                  <Connection>
+                                    <ConfigKey>[Channel2],filterLowKill</ConfigKey>
+                                    <BindProperty>visible</BindProperty>
+                                  </Connection>
+                                  </Label>
+
+                                  <Label>
+                                  <ObjectName>Mode2</ObjectName>
+                                  <Size>65f,40f</Size>
+                                  <Text>HOT CUE 2</Text>
+                                  <Connection>
+                                    <ConfigKey>[Channel2],filterMidKill</ConfigKey>
+                                    <BindProperty>visible</BindProperty>
+                                  </Connection>
+                                  </Label>
+
+                                  <Label>
+                                  <ObjectName>Mode3</ObjectName>
+                                  <Size>65f,40f</Size>
+                                  <Text>HOT CUE 3</Text>
+                                  <Connection>
+                                    <ConfigKey>[Channel2],filterHighKill</ConfigKey>
+                                    <BindProperty>visible</BindProperty>
+                                  </Connection>
+                                  </Label>
+
+                                  <Label>
+                                  <ObjectName>Mode4</ObjectName>
+                                  <Size>65f,40f</Size>
+                                  <Text>ROLL</Text>
+                                  <Connection>
+                                    <ConfigKey>[Channel3],filterLowKill</ConfigKey>
+                                    <BindProperty>visible</BindProperty>
+                                  </Connection>
+                                  </Label>
+
+                                  <Label>
+                                  <ObjectName>Mode5</ObjectName>
+                                  <Size>65f,40f</Size>
+                                  <Text>BEAT JUMP</Text>
+                                  <Connection>
+                                    <ConfigKey>[Channel3],filterMidKill</ConfigKey>
+                                    <BindProperty>visible</BindProperty>
+                                  </Connection>
+                                  </Label>
+
+                                  <Label>
+                                  <ObjectName>Mode6</ObjectName>
+                                  <Size>65f,40f</Size>
+                                  <Text>KEY SHIFT</Text>
+                                  <Connection>
+                                    <ConfigKey>[Channel3],filterHighKill</ConfigKey>
+                                    <BindProperty>visible</BindProperty>
+                                  </Connection>
+                                  </Label>
+
+
+
+                            </Children>
+                          </WidgetStack>
+
+
+                          <!--Tercera columna (TEMPS)-->
+                          <WidgetGroup>
+                              <ObjectName>TrackTimeContainer</ObjectName>
+                              <Layout>vertical</Layout>
+                              <Size>0me,0me</Size>
+
+                              
+                              <Children>
+                                <Label>
+                                  <ObjectName>DeckTrackTimeTitle</ObjectName>
+                                  <Text>Time</Text>
+
+                                </Label>
+                                <WidgetGroup>
+                                  <ObjectName>DeckTrackTimeWrapper</ObjectName>
+                                  <Layout>horizontal</Layout>
+                                  
+                                  <Children>
+                                  
+                                    <SizeAwareStack>
+                                      <Children>
+                                      
+                                        
+                                        <NumberPos>
+                                          <ObjectName>DeckTrackTime<Variable name="c"/></ObjectName>
+                                          <MinimumSize>150,-1</MinimumSize>
+                                          <TooltipId>track_time</TooltipId>
+                                          <NumberOfDigits>8</NumberOfDigits>
+                                          <Channel><Variable name="channel"/></Channel>
+                                          <Connection>
+                                            <ConfigKey>[Controls],ShowDurationRemaining</ConfigKey>
+                                            <Transform>
+                                              <IsEqual>2</IsEqual>
+                                            </Transform>
+                                            <BindProperty>highlight</BindProperty>
+                                          </Connection>
+                                        </NumberPos>
+                                      </Children>
+                                    </SizeAwareStack>
+                                  </Children>
+                                </WidgetGroup>
+                              </Children>
+                            </WidgetGroup>
+
+                            <!--Quarta columna conté 2 files: primera fila: TEMPO + RANG DE PITCH I SEGONA FILA PERCENTATGE DE PITCH ACTUAL-->
+                            <WidgetGroup>
+                              <ObjectName>TrackBPMRangeContainer</ObjectName>
+                              <Layout>vertical</Layout>
+                              <Size>150max,0me</Size>
+                              <Children>  
+
+                              <!-- PRIMERA FILA-->
+                              <WidgetGroup>
+                                  <ObjectName>DeckInfo</ObjectName>
+                                  <Layout>horizontal</Layout>
+                                  <Children>
+                                  <Label>
+                                      <ObjectName>TempoName</ObjectName>
+                                      <Text>TEMPO</Text>
+                                    </Label>  
+                                    <WidgetGroup>
+                                      <ObjectName>DeckBPMRangePercent</ObjectName>
+                                      <Layout>horizontal</Layout>
+                                      <Children>              
+                                          <!--RANG DEL PITCH-->            
+                                          <Label>
+                                            <ObjectName>BPMRangePlusMinus</ObjectName>
+                                            <Text>&#177;</Text>
+                                          </Label>
+                                          <RateRange>
+                                            <TooltipId>rate_range_display</TooltipId>
+                                            <ObjectName>RateDisplay</ObjectName>
+                                            <Channel><Variable name="channel" /></Channel>
+                                            <Display>range</Display>
+                                          </RateRange>
+                                      </Children>
+                                    </WidgetGroup>
+                                  </Children>
+                                  <!--FI RANG DE PITCH-->
+                                  <!--FI DE LA FILA-->
+                                  </WidgetGroup>
+
+                                <!--INICI SEGONA FILA-->
+                                <!-- PERCENTATGE DE PITCH ACTUAL-->
+                                <WidgetGroup>
+                                  <ObjectName>PitchCurrent<Variable name="channel"/></ObjectName>
+                                  <Layout>horizontal</Layout>
+                                  <Children>
+                                    <NumberRate>
+                                      <TooltipId>rate_display</TooltipId>
+                                      <ObjectName>PitchCurrent<Variable name="c"/></ObjectName>
+                                      <Channel><Variable name="channel"/></Channel>
+                                      <NumberOfDigits>2</NumberOfDigits>
+                                    </NumberRate>
+                                    <Label>
+                                      <ObjectName>BPMPercent</ObjectName>
+                                      <Text>%</Text>
+                                    </Label>
+                                  </Children>
+                                </WidgetGroup>
+                              </Children>
+                            </WidgetGroup>
+
+                            <!--Cinquena columna (BPM)-->
+
+
+                            <WidgetGroup>
+                              <ObjectName>TrackBPMContainer</ObjectName>
+                              <Layout>vertical</Layout>
+                              <Size>75max,0me</Size>
+                              <Children>
+                                
+                                <WidgetGroup>
+                                  <ObjectName>DeckBPMWrapper</ObjectName>
+                                  <Layout>vertical</Layout>
+                                  <Size>0me,0me</Size>
+                                  <Children>
+                                  <WidgetGroup>
+                                      <ObjectName>DeckBPMTitleWrapper</ObjectName>
+                                      <Layout>horizontal</Layout>
+                                      <Children>
+                                        <Label>
+                                          <ObjectName>DeckBPMTitle</ObjectName>
+                                          <Text>BPM</Text>
+                                        </Label>
+                                      </Children>
+                                    </WidgetGroup>
+                                    <NumberBpm>
+                                      <ObjectName>DeckBPM<Variable name="c"/></ObjectName>
+                                      <TooltipId>visual_bpm</TooltipId>
+                                      <Channel><Variable name="channel"/></Channel>
+                                      <NumberOfDigits>1</NumberOfDigits>
+                                      <Connection>
+                                        <ConfigKey>[Channel<Variable name="channel"/>],visual_bpm</ConfigKey>
+                                      </Connection>
+                                    </NumberBpm>
+                                  </Children>
+                                </WidgetGroup>
+                              </Children>
+                            </WidgetGroup>
+                            <!--FI QUARTA COLUMNA-->
+
+                    </Children>
+                    <!--FI FILA 1-->
+                  </WidgetGroup>
+</Template>

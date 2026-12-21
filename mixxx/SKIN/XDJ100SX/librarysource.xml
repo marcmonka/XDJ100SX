@@ -1,0 +1,22 @@
+<Template>
+  <!--Un botó de la columna de fonts de la library (USB, LINK, COMPUTER,
+      HISTORY), com els del CDJ-3000. La icona la posa style.qss segons l'estat.-->
+  <PushButton>
+    <ObjectName>Source<Variable name="source_name"/></ObjectName>
+    <Size>92f,20me</Size>
+    <NumberStates>2</NumberStates>
+    <State>
+      <Number>0</Number>
+      <Text><Variable name="source_name"/></Text>
+      <Alignment>bottom</Alignment>
+    </State>
+    <State>
+      <Number>1</Number>
+      <Text><Variable name="source_name"/></Text>
+      <Alignment>bottom</Alignment>
+    </State>
+    <Connection>
+      <ConfigKey>[Library],<Variable name="source_control"/></ConfigKey>
+    </Connection>
+  </PushButton>
+</Template>

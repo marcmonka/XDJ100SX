@@ -10,7 +10,7 @@
         <ObjectName>Waveform<Variable name="channel"/></ObjectName>
         <Channel><Variable name="channel"/></Channel>
         <BgColor>#000</BgColor>
-        <BeatColor>#3a3a3a3a</BeatColor>
+        <BeatColor><Variable name="beatcolor"/></BeatColor>
         <PlayPosColor>#ffffffff</PlayPosColor>
         <SignalColor>#32323c</SignalColor>
         <SignalLowColor>#0551cc</SignalLowColor>
